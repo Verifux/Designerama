@@ -4,6 +4,28 @@ Dated log of substantive changes. For the *why* behind non-obvious calls, see
 [DECISIONS.md](./DECISIONS.md). For current state, see
 [PROJECT-STATUS.md](./PROJECT-STATUS.md).
 
+## 2026-12-01 (Phase 6 of strategic repositioning: Design Intelligence given a real page)
+
+- **New `/design-intelligence` page.** Content in `lib/content/design-intelligence.ts`,
+  three new components (`DesignIntelligenceHero`, `DesignIntelligenceSections`,
+  `DesignIntelligenceCta`), FAQ JSON-LD. Explains the six-stage system
+  (S0 to S4) this site itself was built with, links out to the free, MIT
+  licensed GitHub repo, and bridges into `/services` for anyone who wants it
+  applied to a real product rather than installed themselves.
+- **Verified before writing a word of copy, not after.** Pulled the real
+  GitHub repo stats (`gh repo view`, 1 star) and the Agensi listing status
+  (WebFetch, 1 recorded use, passed an 8-point security scan). Both real,
+  both too small to cite, so no usage or popularity number appears anywhere
+  on the page, in `llms.txt`, `llms-full.txt`, or `agents.md`, the last two
+  carry an explicit instruction not to quote one even if an agent finds it.
+- **Linked from the footer, not primary nav.** `lib/content/designerama.ts`'s
+  `footer.links`, plus `app/sitemap.ts`. Reasoning for the placement, and why
+  it's a reversible call rather than a settled one, in `docs/DECISIONS.md`.
+- **Agent-readiness files updated to match**: `public/llms.txt` gained the
+  new core page, `public/llms-full.txt` gained a full section on the system
+  with the same no-number discipline, `public/agents.md` gained an explicit
+  instruction not to quote a star, download, or usage count for it.
+
 ## 2026-11-20 (Phase 5 of strategic repositioning: MCP/CLI proof, AI Product Strategy productised, Verifux craft strip)
 
 - **Cited real, shipped tooling as evidence.** `/why-verifux`'s method

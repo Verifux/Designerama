@@ -1,12 +1,12 @@
 # Project status
 
-_Last updated: 2026-11-20, Phase 5 of the strategic repositioning: MCP/CLI proof, AI Product Strategy productised, Verifux craft strip_
+_Last updated: 2026-12-01, Phase 6 of the strategic repositioning: Design Intelligence given a real page_
 
-## Current state (2026-11-20)
+## Current state (2026-12-01)
 
 - **Live at designerama.co.za on xneelo.** Deploy with `./scripts/deploy.sh --go`
   (dry run without `--go`); git push alone does not publish. Last deploy
-  followed commit `34b7414`.
+  followed commit `a48f151`.
 - **Fonts:** Designerama brand uses Hanken Grotesk; Portfolio keeps IBM Plex
   Sans; no mono face anywhere.
 - **Agent-readiness:** `llms.txt`, `llms-full.txt`, `agents.md`, `robots.txt`,
@@ -81,6 +81,19 @@ strategy, and a phased roadmap) lives at
   process rather than Verifux marketing (full reasoning in DECISIONS.md,
   including the render-pipeline bug the first attempt hit and how it was
   fixed).
+- **Phase 6 (Design Intelligence given a real page): done**, 2026-12-01.
+  Kish wanted to push the public `Design-Intelligence-Skill` GitHub repo as
+  an offering, unsure whether a quick link would do or whether it needed a
+  real explanation. Checked the actual numbers before deciding anything:
+  1 GitHub star, 1 recorded use on the Agensi listing, both real but too
+  small to cite, so the page leans on the one claim that's true and
+  unfakeable instead, that this site itself was built by the same six-stage
+  system, not a teaching version of it. New `/design-intelligence` page
+  (`lib/content/design-intelligence.ts`, three new components), linked from
+  the footer rather than primary nav (a judgment call, not a settled one,
+  see DECISIONS.md), and added to `sitemap.ts`, `llms.txt`, `llms-full.txt`
+  and `agents.md`, the last two explicitly instructing an AI agent never to
+  quote a star or usage count for it.
 
 ## What this is
 

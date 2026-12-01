@@ -135,6 +135,7 @@ export const footer = {
     { label: "Services", href: "/services" },
     { label: "About", href: "/#about" },
     { label: "Verifux", href: "/why-verifux" },
+    { label: "Design Intelligence", href: "/design-intelligence" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Privacy", href: "/privacy" },
     { label: "Contact", href: "mailto:hello@designerama.co.za" },

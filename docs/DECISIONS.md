@@ -4,6 +4,59 @@ Chronological, most recent first. Each entry explains *why*, not just *what*
 — the code diff shows what changed; this shows the reasoning so a future
 session doesn't re-litigate settled calls.
 
+## Phase 6 of the strategic repositioning: Design Intelligence given a real page (2026-12-01)
+
+Kish asked to push the public `Verifux/Design-Intelligence-Skill` GitHub repo as an offering,
+unsure whether a quick link from this site would do or whether it needed a fuller explanation and
+upsell. Decided a dedicated page, not a link, for a specific reason: checked the real numbers
+first (`gh repo view` for the GitHub side, `WebFetch` on the Agensi listing) rather than assuming
+either way, and found 1 GitHub star and 1 recorded Agensi use. Both real, both too small to
+support a "look how popular this is" pitch. A bare link with no context wastes an asset that
+actually has a strong, honest claim available: this exact site was built by routing every page
+through the same six stages the repo ships, not a simplified teaching version of the method. That
+claim needs room to show the proof, which a link can't give it, so it became a page.
+
+**No usage, star, or download number appears anywhere.** Not on the page, not in `llms.txt`, not
+in `llms-full.txt`. `agents.md` goes further and explicitly tells a reading agent not to quote one
+even if it finds one independently, since a correct-but-tiny number read in isolation by an agent
+would misrepresent the offer worse than omitting it. This mirrors the evergreen-framing discipline
+already standing on the Verifux marketing side (never state a brittle small count, see Verifux
+memory `project_carousel_system_v2.md`), applied here for the first time to Designerama's own site.
+
+**The proof section cites two real bugs from this repo's own `DECISIONS.md`** (the missing
+`aria-controls` from Phase 3, the font quietly dropped from one brand but not the other from
+2026-11-19), rather than a vague "rigorous process" claim. Specific and checkable beats impressive
+and vague, the same test applied to every other page on this site.
+
+**Linked from the footer, not primary nav, and that's a reversible call, not a settled one.**
+Primary nav already carries four items (Work, Services, About, Verifux) plus a separate Portfolio
+slot plus the CTA button. This asset builds credibility and audience for other builders, it isn't
+a primary conversion path the way Services or Verifux are for a prospective client, so it doesn't
+compete for the same real estate. Flagged to Kish directly as a call he can override rather than
+deciding silently either way.
+
+**Route is `/design-intelligence`, not `/stack` or `/method`.** Matches the repo and skill's own
+name exactly, which also serves the AIX pillar this whole site holds itself to: a literal,
+unambiguous slug is easier for an AI agent or answer engine to resolve than a cleverer short one.
+
+**Two CTAs on one page, not one.** The page genuinely serves two different readers: someone who
+wants to install the tool themselves (free, external, "Install it free" to GitHub) and someone who
+wants Kishan to apply the same judgment to their own product (paid, internal, "Get it applied to
+your product" to `/services`). Naming both rather than forcing a single artificial primary action
+was judged correct for this specific page, it would be wrong on a page serving one buyer only.
+
+**The font Kish saw locally was a local dev-server artifact, not a real regression.** `next dev`'s
+font fetch failed once against Google Fonts from this sandboxed environment (logged: "Failed to
+download `Plus Jakarta Sans` from Google Fonts. Using fallback font instead."), which is a
+network-access limitation of the dev sandbox, not a code change, since nothing in this phase
+touched font loading. A second local restart did not reproduce it. The actual deploy pipeline
+(`scripts/deploy.sh`) runs its own independent build and already verifies Hanken Grotesk is present
+in the live CSS and that Plex Mono hasn't crept back in before calling a deploy done, which is the
+real check that matters, not a single dev-server session's font fetch.
+
+Verified with `npx tsc --noEmit` (clean) and `npm run design:check` (2 anti-patterns found, both
+pre-existing known false positives already documented in this repo's `CLAUDE.md`, nothing new).
+
 ## Phase 5 of the strategic repositioning: MCP/CLI proof, AI Product Strategy productised, a Verifux craft strip (2026-11-20)
 
 Prompted by Kishan asking for a copy and marketing-strategy review of this site, with Sally (Verifux's
