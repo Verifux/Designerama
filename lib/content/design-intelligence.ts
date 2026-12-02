@@ -39,14 +39,14 @@ export const sections = [
       { id: "s2", label: "S2", name: "Generate", job: "Build with the constraints already in hand" },
       { id: "s2m", label: "S2M", name: "Generate · Motion", job: "When the deliverable moves, name the job of each motion first" },
       { id: "s3", label: "S3", name: "Audit", job: "Diagnose an existing build before touching it" },
-      { id: "s4", label: "S4", name: "Verify", job: "A build isn't done because it renders" },
+      { id: "s4", label: "S4", name: "Verify", job: "A build isn't done because it renders. Gates, renders, and jury score must all pass." },
     ],
   },
   {
     id: "proof",
     eyebrow: "03 / The proof",
     heading: "This site is the demo. There isn't a separate one.",
-    body: "Every page here, this one included, was routed through the same six stages: a taste-arbitrage pass on the copy before it shipped, evidence-led-frontend building against measured references rather than guesses, a verify gate that has caught real bugs (a missing aria-controls, a font quietly dropped from one brand but not the other) before they reached a visitor. The decision log is public inside the repo's own documentation discipline, not a claim made for this page.",
+    body: "Every page here, this one included, was routed through the same six stages: a taste-arbitrage pass on the copy before it shipped, evidence-led-frontend building against measured references rather than guesses, a verify gate that caught real bugs (a missing aria-controls, a font quietly dropped from one brand but not the other) before they reached a visitor, and jury scoring to surface blindspots against professional standards. The decision log is public inside the repo's own documentation discipline, not a claim made for this page.",
   },
   {
     id: "offer",
