@@ -6,4 +6,5 @@ export const OG_DEFAULTS = {
   type: "website" as const,
   siteName: "Designerama",
   locale: "en_US",
+  images: [{ url: "/images/og-default.png", width: 1200, height: 630, alt: "Designerama" }],
 };
