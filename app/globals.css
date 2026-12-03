@@ -14,6 +14,16 @@
   --font-body: var(--font-plex), "IBM Plex Sans", sans-serif;
 
   --accent: #cc2a3f;
+  /* Small accent-coloured text (eyebrows, inline links) needs its own token
+     because --accent itself fails WCAG AA (4.5:1) for small text on the
+     Designerama dark background, 3.74:1, confirmed 2026-12-03 by a real
+     Verifux audit plus independent calculation. --accent stays untouched for
+     buttons, focus rings and large/bold text, all of which only need 3:1 and
+     already pass. Same scoped-token pattern already used to fix this exact
+     problem on Verifux's own marketing site, see memory
+     verifux-brand-red-contrast.md. Portfolio's light background already
+     clears 4.5:1 with plain --accent (4.99:1), so this equals --accent there. */
+  --accent-text: var(--accent);
 
   /* fallback (portfolio) so pre-hydration paint isn't unstyled */
   --bg: #faf8f8;
@@ -58,6 +68,7 @@
   --line: #232323;
   --accent-deep: var(--accent);
   --accent-light: var(--accent);
+  --accent-text: #d94558;
   --radius-card: 20px;
   --radius-lg: 24px;
   --radius-pill: 100px;
@@ -165,7 +176,7 @@ h3 {
     }
   }
   .idx-num {
-    @apply font-sans text-[12px] text-accent tracking-[0.05em] pt-7;
+    @apply font-sans text-[12px] text-accent-text tracking-[0.05em] pt-7;
   }
   .idx-body {
     @apply border-l border-line pl-7 py-7;

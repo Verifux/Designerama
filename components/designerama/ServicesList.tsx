@@ -19,7 +19,7 @@ export function ServicesList() {
                 }`}
               >
                 <div>
-                  <div className="mb-3 font-sans text-[12px] tracking-[0.1em] text-accent">
+                  <div className="mb-3 font-sans text-[12px] tracking-[0.1em] text-accent-text">
                     {String(i + 1).padStart(2, "0")}
                   </div>
                   <h2 className="text-[clamp(23px,2.6vw,31px)] font-bold leading-[1.22] tracking-[-0.005em]">

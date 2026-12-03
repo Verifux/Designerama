@@ -11,7 +11,7 @@ export function Footer() {
           <div className="flex flex-wrap gap-8">
             {footer.links.map((l) => {
               const external = l.href.startsWith("http");
-              const linkClasses = "font-sans text-[11px] uppercase tracking-[0.06em] text-ink-dim transition-colors hover:text-accent";
+              const linkClasses = "font-sans text-[11px] uppercase tracking-[0.06em] text-ink-dim transition-colors hover:text-accent-text";
               return external ? (
                 <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={linkClasses}>
                   {l.label}

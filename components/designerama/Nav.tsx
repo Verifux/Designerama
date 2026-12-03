@@ -9,7 +9,7 @@ import { MobileMenu } from "@/components/shared/MobileMenu";
 import { nav } from "@/lib/content/designerama";
 
 const navLinkClasses =
-  "font-sans text-[11px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--ink)_82%,transparent)] transition-colors hover:text-accent";
+  "font-sans text-[11px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--ink)_82%,transparent)] transition-colors hover:text-accent-text";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -56,7 +56,7 @@ export function Nav() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden"
+            className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] rounded-md md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <motion.span
               animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}

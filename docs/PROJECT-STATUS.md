@@ -1,24 +1,42 @@
 # Project status
 
-_Last updated: 2026-12-03, Phase 7: reversed the 19 Nov font decision, both brands now share one type system_
+_Last updated: 2026-12-03, real Verifux audit run (69/100), AIX fixes and accent-contrast fix applied_
 
 ## Current state (2026-12-03)
 
 - **Live at designerama.co.za on xneelo.** Deploy with `./scripts/deploy.sh --go`
   (dry run without `--go`); git push alone does not publish. Last deploy
-  followed commit `0a0d7ba`.
+  followed commit `0a0d7ba`. The audit/AIX/contrast work below is committed to
+  git but not yet deployed to xneelo as of this entry.
 - **Fonts:** Designerama and Portfolio now share one type system, Plus Jakarta
   Sans (display) and IBM Plex Sans (body). Big Shoulders Display and Hanken
   Grotesk are fully removed, not just unused, the `next/font` loads and the
   CSS overrides that referenced them are gone. No mono face anywhere. See
   Phase 7 below and `docs/DECISIONS.md` for why this reverses the 19 Nov call.
 - **Agent-readiness:** `llms.txt`, `llms-full.txt`, `agents.md`, `robots.txt`,
-  `/privacy`, Service, FAQPage and HowTo JSON-LD on `/services`.
+  `/privacy`, Service, FAQPage and HowTo JSON-LD on `/services`, and now also
+  Service + FAQPage JSON-LD plus a visible FAQ section on the homepage
+  (`/`, see below).
+- **Real Verifux audit run, 2026-12-03**: score 69/100, 0 critical / 15 major
+  / 21 minor across 54 checkpoints, real paid run (not the free snapshot),
+  ~$0.70-0.90 real Anthropic API cost. Found this run has a real false-positive
+  rate (confirmed against live source, not assumed), so only
+  independently-verified findings were acted on: homepage FAQ + Service/FAQPage
+  JSON-LD added (was missing), hamburger-menu focus indicator added (was
+  missing), and a WCAG AA contrast fix for small accent-red text on the dark
+  theme (new `--accent-text` token, `--accent` itself untouched). Full
+  reasoning, what was fixed vs. left as a decision vs. traced to engine bugs,
+  in `docs/DECISIONS.md`. Two engine-side false positives flagged for Veo,
+  `docs/BOARD.md` DR-14. Whether to expose an agent-callable contact tool is
+  an open product decision, `DR-13`.
 - **Open items:** tracked as real tickets now, see **`docs/BOARD.md`** (DR-1
-  through DR-10), not duplicated here. Hero overclaims were left as is on
+  through DR-15), not duplicated here. Hero overclaims were left as is on
   Kishan's instruction.
 - **Mark checks everything, always**, as of 2026-12-03, a standing
   instruction, not only when a claim is disputed. See `feedback_mark_checks_everything_always.md`.
+- **Use the cheapest appropriate model for the work**, as of 2026-12-03, a
+  standing instruction covering both Deo's own reasoning and any subagent
+  spawned. See `feedback_use_cheapest_appropriate_model.md`.
 
 ## Strategic repositioning (in progress)
 

@@ -4,6 +4,39 @@ Dated log of substantive changes. For the *why* behind non-obvious calls, see
 [DECISIONS.md](./DECISIONS.md). For current state, see
 [PROJECT-STATUS.md](./PROJECT-STATUS.md).
 
+## 2026-12-03, latest (real Verifux audit run, AIX fixes, accent contrast fix)
+
+- **Ran a real, full 54-checkpoint Verifux audit against the live homepage**, on Kish's explicit
+  authorization to use the local redemption-code test-mode bypass ("go into test mode and run
+  it"). Score 69/100, 0 critical / 15 major / 21 minor. Real cost: ~$0.70-0.90 total across two
+  runs, confirmed via the response's own `token_usage` field (not a Paddle charge, the bypass skips
+  payment, not the underlying Claude API cost). Full breakdown in `docs/DECISIONS.md`.
+- **Before acting on any finding, verified it against live source first** and found a real
+  false-positive pattern in this specific run: the audit claimed the contact form has no
+  placeholders, which directly contradicts both the live HTML and the source (`ContactForm.tsx`
+  already had placeholders on every field). Traced two more false positives to actual bugs in
+  Verifux's own engine, not Designerama issues, see `docs/BOARD.md` DR-14.
+- **Fixed what was independently confirmed real.** Homepage had no FAQ content and no pricing
+  stated anywhere in plain text or structured data (aix_06, aix_04, both MAJOR, both confirmed by
+  reading the actual page before touching it). Added a real FAQ section to the homepage (reusing
+  the exact already-published `/services` FAQ copy verbatim, `lib/content/services.ts`, no new
+  facts invented) plus `FAQPage` and `Service` JSON-LD with the real R40,000 starting price
+  (`app/page.tsx`). Added a focus-visible style to the mobile hamburger button, which had none at
+  all (`components/designerama/Nav.tsx`).
+- **Fixed a real, independently-calculated WCAG AA contrast failure**: `--accent` (#cc2a3f) on the
+  Designerama dark background (#0a0a0a) measures 3.74:1, needs 4.5:1 for small text. Added a scoped
+  `--accent-text` token (#d94558, 4.66:1) used only where accent-coloured text sits directly on the
+  dark background (eyebrow labels, inline link+arrow treatments, form error text, small nav/footer
+  hover states); `--accent` itself is untouched for buttons, focus rings, large/bold headline text
+  and decorative icons, all of which only need 3:1 and already pass. Same pattern already used to
+  fix the identical problem on Verifux's own marketing site in July, see
+  `verifux-brand-red-contrast.md`. Portfolio's light background already clears 4.5:1 with plain
+  `--accent`, so the new token equals `--accent` there, no visible change on that brand.
+- **Not touched**: the other ~30 non-AIX findings from this audit run, given the demonstrated
+  false-positive rate; DR-13 (whether to expose an agent-callable contact tool, a product decision)
+  stays open, not implemented.
+- See `docs/BOARD.md` DR-12/13/14/15 and `docs/DECISIONS.md` for full reasoning.
+
 ## 2026-12-03, later again (Mark's first standing-rule sweep, two overclaims fixed)
 
 - **`/why-verifux` and the AI Product Strategy tier no longer describe `@verifux/cli-pro` as

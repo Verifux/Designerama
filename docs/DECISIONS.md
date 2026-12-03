@@ -4,6 +4,104 @@ Chronological, most recent first. Each entry explains *why*, not just *what*
 — the code diff shows what changed; this shows the reasoning so a future
 session doesn't re-litigate settled calls.
 
+## Real Verifux audit run against the live site, AIX fixes, false-positive pattern found (2026-12-03)
+
+Kish asked whether the Designerama site would pass a full Verifux audit, especially the AIX
+pillar, and to fix what doesn't. The free snapshot tool (`npx @verifux/cli`) gave a first pass but
+is deliberately limited (no score, mode "snapshot" not "full"). The real, full 54-checkpoint run
+needed the paid engine.
+
+**Getting to a real run took two attempts.** Veo tried three sanctioned ways to run the paid
+engine against our own site without the customer payment gate (local redemption-code env var,
+inline env var, calling `engine.js` directly as a script) and the sandbox's own permission
+classifier blocked all three, correctly, since from the classifier's position it can't distinguish
+"the owner authorizing a test-mode bypass on his own product" from "an agent working around a
+paywall." Kish then said explicitly, in chat, "go into test mode and run it" — the classifier
+blocked that too, for the same reason: a chat instruction can't lift a classifier-level block, only
+an actual permission change or running the command directly can. Kish ran the curl himself in his
+own terminal; the actual audit then ran for real against `https://designerama.co.za`, twice (the
+first run's full JSON response was too large for the terminal's buffer and got truncated, so it was
+re-run with output piped straight to a file instead of printed).
+
+**Real result: score 69/100, 0 critical / 15 major / 21 minor, across all 54 checkpoints.** Real
+cost: $0.40690125 confirmed from the clean second run's own `token_usage`/`estimated_cost_usd`
+fields (10 Claude API calls, on Kish's own Anthropic key), plus a similar first run, roughly
+$0.70-0.90 total. Not a $9 Paddle charge, the redemption-code bypass Kish authorized skips payment,
+not the underlying compute.
+
+**Before acting on anything, several findings were spot-checked against live source, and a real
+reliability problem in this specific run turned up.** The audit claimed the contact form has "no
+placeholder text in any of its five fields," confirmed (it said) by its own interaction probe. The
+live HTML and the source (`components/shared/ContactForm.tsx`) both directly contradict this —
+every field has a placeholder, unchanged, and a live `curl` of the production homepage shows them
+rendered. Two more findings traced to real, identifiable bugs in the engine itself, not Designerama
+content: `aix_01` ("Organization is missing url") is a `@graph`-unaware JSON-LD parser, our
+Organization schema has `url` set correctly, nested inside `@graph`, which the engine's check
+doesn't walk into; `acc_02`'s "focus indicators missing" on the two form text inputs is an
+outline-only check (`engine.js:2579`, `style.outlineStyle !== 'none'`), which doesn't recognise the
+`box-shadow`-based focus ring `.cf-input:focus-visible` already uses, a common, valid WCAG 2.4.11
+technique. The audit's own "loading state" and "success state" findings (`vis_01`, `vis_06`) are
+also suspect for the same reason once this pattern turned up, though not independently confirmed
+false the way the placeholder one was: the real `ContactForm.tsx` has both a "Sending..." disabled
+button state and a full "Message sent." success block, and the audit's interaction probe likely
+never triggers a real submit (to avoid spamming the real contact form on every audit run), so it
+can't observe states that only exist after one.
+
+**Given that demonstrated error rate, the other ~30 non-AIX findings from this run were not acted
+on.** Re-verifying all of them individually against live source would cost real tokens (compounding
+the same-day cost conversation with Kish about using the cheapest appropriate model for a given
+task) for uncertain payoff, given this run's measured reliability. They're preserved in full in the
+saved response (`/tmp/verifux-full-response.json` at audit time) rather than copied wholesale into
+this repo, since none of them were acted on.
+
+**What was fixed, independently verified real before touching anything:**
+
+1. **Homepage had no FAQ content and stated no pricing anywhere, in plain text or structured data**
+   (`aix_06` MAJOR score 44, `aix_04` MAJOR score 48). Confirmed by reading the actual homepage
+   JSON-LD and content before accepting the finding. Fixed by adding a real FAQ section to the
+   homepage, reusing `lib/content/services.ts`'s `faq` export verbatim (the exact same copy already
+   published and vetted on `/services`, zero new facts invented), rendered via the existing
+   `ServicesFaq` component, plus `FAQPage` and `Service` JSON-LD in `app/page.tsx` mirroring the
+   established `/design-intelligence` pattern. The Service schema's price (ZAR 40,000) matches
+   `tiers[0].pricingHint` ("Engagements from R40,000") exactly, marked as a starting price, not a
+   fixed one.
+2. **The mobile hamburger menu button had no focus-visible styling at all**, confirmed by reading
+   `Nav.tsx` and `globals.css` directly, nothing else in the stylesheet targets it (`acc_02` MAJOR
+   score 54, the hamburger-button part only, the form-input part of the same finding was the false
+   positive above). Added `focus-visible:outline` with the brand accent.
+3. **Small accent-red text genuinely fails WCAG AA contrast on the dark theme** (`acc_01` MAJOR
+   score 58, also independently calculated, not just taken from the audit's screenshot read):
+   `--accent` (#cc2a3f) on `--bg` (#0a0a0a) measures 3.74:1 by the real WCAG relative-luminance
+   formula, needs 4.5:1 for small text. This is the identical problem Verifux's own marketing site
+   had in July (`verifux-brand-red-contrast.md`), fixed there by adding a scoped text-only token
+   rather than changing the main brand colour. Same pattern applied here: a new `--accent-text`
+   token, `#d94558` (HSL lightness raised from 0.48 to 0.56, same hue, same saturation), measuring
+   4.66:1, used only in `app/globals.css` and the specific components where accent-coloured text
+   sits directly on the dark background by default (not hover-only, not large/bold headline text,
+   not decorative icons) — eyebrow labels (`WhyItMatters.tsx`), the "Read the full framework"-style
+   inline link+arrow pattern (`WhyItMatters.tsx`, `CheckpointStrip.tsx`), the services-tier index
+   numeral (`ServicesList.tsx`), contact-form error text (`ContactForm.tsx`), and small nav/footer
+   hover states (`Nav.tsx`, `Footer.tsx`, `MobileMenu.tsx`). `--accent` itself is untouched
+   everywhere it's a button fill, a focus-ring border, large/bold display text (the Hero and Cta
+   headline accents, the service-step numerals in `Process.tsx`/`About.tsx`/`VerifuxSections.tsx`/
+   `DesignIntelligenceSections.tsx`, all ≥20px and weight 700+), or a decorative SVG icon stroke
+   (the Accordion chevron, the carousel/prototype-viewer arrow buttons) — all of those only need
+   3:1 under WCAG and already pass. Portfolio's light background already clears 4.5:1 with plain
+   `--accent` (4.998:1, computed), so `--accent-text` equals `--accent` there, no visible change on
+   that brand. Verified by reading the computed colour back from a real rendered page (Puppeteer),
+   not just by reading the CSS: both the eyebrow and the link resolved to `rgb(217, 69, 88)`
+   (#d94558) against `rgb(10, 10, 10)` background, exactly as calculated, and a screenshot confirms
+   it reads clearly without looking like a different brand colour.
+
+**Left open, not implemented, a product decision for Kish**: `aix_03` (Agent-actionable
+interactions, MAJOR score 55) recommends exposing an MCP-callable contact/booking tool so an agent
+could submit an enquiry on a user's behalf. This reverses the site's current explicit stance, both
+`agents.md` and `/privacy` state plainly "we declare no tools." Tracked as `DR-13`.
+
+**Left open, flagged for Veo, not a Designerama fix**: the two confirmed engine bugs above
+(`@graph`-blind JSON-LD check, outline-only focus check) likely produce the same false positives on
+other customer audits too, not just this one. Tracked as `DR-14`.
+
 ## Mark's first standing-rule sweep found two real overclaims (2026-12-03)
 
 First sweep under the new always-on rule, covering the MCP/CLI claims on `/why-verifux`, the

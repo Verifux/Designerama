@@ -14,6 +14,7 @@ const config: Config = {
         accent: "var(--accent)",
         "accent-deep": "var(--accent-deep)",
         "accent-light": "var(--accent-light)",
+        "accent-text": "var(--accent-text)",
       },
       fontFamily: {
         display: ["var(--font-display)"],

@@ -150,7 +150,7 @@ export function ContactForm({
             onChange={handleChange}
           />
           {fieldErrors.name && (
-            <p id="cf-name-err" role="alert" className="mt-1.5 text-[0.78rem] text-accent">
+            <p id="cf-name-err" role="alert" className="mt-1.5 text-[0.78rem] text-accent-text">
               {fieldErrors.name}
             </p>
           )}
@@ -172,7 +172,7 @@ export function ContactForm({
             onChange={handleChange}
           />
           {fieldErrors.email && (
-            <p id="cf-email-err" role="alert" className="mt-1.5 text-[0.78rem] text-accent">
+            <p id="cf-email-err" role="alert" className="mt-1.5 text-[0.78rem] text-accent-text">
               {fieldErrors.email}
             </p>
           )}
@@ -209,7 +209,7 @@ export function ContactForm({
           onChange={handleChange}
         />
         {fieldErrors.message && (
-          <p id="cf-message-err" role="alert" className="mt-1.5 text-[0.78rem] text-accent">
+          <p id="cf-message-err" role="alert" className="mt-1.5 text-[0.78rem] text-accent-text">
             {fieldErrors.message}
           </p>
         )}
@@ -217,7 +217,7 @@ export function ContactForm({
 
       <div aria-live="polite">
         {status === "error" && (
-          <p className="mb-3 text-sm text-accent" role="alert">
+          <p className="mb-3 text-sm text-accent-text" role="alert">
             Something went wrong. Please try again, or email directly.
           </p>
         )}
