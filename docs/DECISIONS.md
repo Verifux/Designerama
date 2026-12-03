@@ -4,6 +4,44 @@ Chronological, most recent first. Each entry explains *why*, not just *what*
 — the code diff shows what changed; this shows the reasoning so a future
 session doesn't re-litigate settled calls.
 
+## Mark's first standing-rule sweep found two real overclaims (2026-12-03)
+
+First sweep under the new always-on rule, covering the MCP/CLI claims on `/why-verifux`, the
+Design Intelligence page, the cited star/use counts, and the Phase 7 typography retune. Full
+findings below; two were real and are fixed, the rest confirmed clean or flagged as out of scope.
+
+**Real issue 1: `/why-verifux` and the AI Product Strategy tier both conflated two different
+tools.** `@verifux/mcp` is genuinely free, open source, and listed on the official MCP registry.
+`@verifux/cli-pro`, the deeper CI gate that fails a build on a checkout regression, is a real,
+working tool, Mark read its own README to confirm the mechanics, but it is proprietary, paid, and
+manually-keyed, its own documentation says plainly "not open source." Both pieces of copy described
+*both* tools as open and registry-listed, which overclaimed the half describing `cli-pro`. Fixed in
+`lib/content/verifux.ts` and `lib/content/services.ts` to separate the two claims, each tool gets
+its own accurate description now.
+
+**Real issue 2: `/design-intelligence`'s FAQ `JSON-LD` schema was stale in a way the visible page
+wasn't.** The commit that fixed the visible copy to "five skills and an orchestrator" (matching the
+real repo's v1.7.0 roster) didn't touch the FAQ schema's own answer text, which still said "four
+original skills." A human scrolling the page saw the right number; an agent reading the structured
+data, which is the exact audience this page's own AIX pillar cares about, would get a wrong one.
+Fixed in `app/design-intelligence/page.tsx`.
+
+**Confirmed clean:** the star (1) and Agensi use (1) counts are still accurate, re-checked live. The
+Phase 7 font-family swap to Plus Jakarta Sans is confirmed live on both brands with real fonts
+downloading, not a fallback.
+
+**Flagged, not a bug, correctly out of scope:** Mark found Portfolio's own hero `h1`
+(`leading-[0.96] tracking-[-0.035em]`) still carries tighter spacing than anything Phase 7 touched,
+confirmed by `git show 5fa8c6e --stat -- components/portfolio/` returning empty. This is correct:
+Portfolio's scale was deliberately left distinct from Designerama's, documented at the time as
+"kept distinct on purpose" in the design-system reference. Noted here so a future session doesn't
+mistake it for a miss.
+
+**Also noted, third-party, not ours to fix:** the Agensi marketplace listing itself shows the repo
+at v1.5.0 while the real repo is at v1.7.0, and the MCP registry entry shows v1.0.4 against npm's
+1.0.5. Neither affects anything this site claims (no version number is published anywhere on
+Designerama), flagged for awareness only.
+
 ## A real ticket board, and Mark checks everything now (2026-12-03)
 
 Two standing process changes, both Kish's explicit instruction, neither tied to a single piece of

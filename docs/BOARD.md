@@ -6,7 +6,7 @@ static export with no admin API, so this file itself is edited directly, not syn
 dashboard. Mirror in Slack (#designerama) is a lightweight notification surface only, same rule as
 Verifux: don't depend on Slack for the record, this file is the record.
 
-Convention: tickets are `DR-NN`, sequential; highest used is **DR-10**.
+Convention: tickets are `DR-NN`, sequential; highest used is **DR-11**.
 
 _Last updated: 2026-12-03 (board created)_
 
@@ -34,6 +34,7 @@ _Last updated: 2026-12-03 (board created)_
 | Phase 7 · Font system unified across both brands, typography retuned | `5fa8c6e`, `1807c89` | 2026-12-03. Reversed a documented 19 Nov decision, on Kish's explicit instruction. Full investigation and reasoning in `docs/DECISIONS.md`. |
 | `/privacy` heading missed in the Phase 7 sweep | `e275fce` | Caught while working DR-7/DR-8, inline in the page file so the component-only grep walked past it. |
 | `/design-intelligence` updated for the real repo's v1.7.0 | `123997c` | Page said "four skills," repo had shipped `audit-snapshot` and `jury` the day after the page went live. Re-verified against the real repo before rewriting. |
+| DR-11 · Mark's first standing-rule sweep, two overclaims fixed | `fd5e7ca` | `/why-verifux` and the AI Product Strategy tier described the paid, closed `cli-pro` CI gate as open-source and registry-listed; only `@verifux/mcp` is. `/design-intelligence`'s FAQ schema still said "four skills" after the visible copy was already fixed. Both corrected and verified live. Full findings in `docs/DECISIONS.md`. |
 
 ## 🗑️ Dropped / closed
 

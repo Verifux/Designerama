@@ -4,6 +4,17 @@ Dated log of substantive changes. For the *why* behind non-obvious calls, see
 [DECISIONS.md](./DECISIONS.md). For current state, see
 [PROJECT-STATUS.md](./PROJECT-STATUS.md).
 
+## 2026-12-03, later again (Mark's first standing-rule sweep, two overclaims fixed)
+
+- **`/why-verifux` and the AI Product Strategy tier no longer describe `@verifux/cli-pro` as
+  open-source or MCP-registry-listed.** Only `@verifux/mcp` is; `cli-pro` is real and working but
+  proprietary and manually-keyed. The two tools' claims are now separated instead of conflated.
+- **`/design-intelligence`'s FAQ JSON-LD still said "four skills"** after the visible copy was
+  already fixed to five. An agent reading the structured data would have gotten it wrong even
+  though a human scrolling the page wouldn't have. Fixed to match.
+- Commit `fd5e7ca`. Full findings, including what Mark confirmed clean and what he flagged as
+  correctly out of scope, in `docs/DECISIONS.md`.
+
 ## 2026-12-03, later still (board + standing Mark review)
 
 - **`docs/BOARD.md` created**, `DR-1` through `DR-10`, the real open items that had been sitting as
