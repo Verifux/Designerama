@@ -55,7 +55,7 @@ export default function PrivacyPage() {
           <section className="border-b border-line pb-16 pt-[150px] sm:pb-24 sm:pt-[180px]">
             <div className="mx-auto max-w-container px-6 sm:px-8">
               <p className="eyebrow mb-6">Privacy</p>
-              <h1 className="max-w-3xl text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.01em]">
+              <h1 className="max-w-3xl text-[clamp(32px,5vw,56px)] font-bold leading-[1.16] tracking-[-0.005em]">
                 Privacy and AI use
               </h1>
               <p className="mt-6 max-w-xl text-[17px] leading-[1.8] tracking-[0.01em] text-ink-dim">
