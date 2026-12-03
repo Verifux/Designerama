@@ -1,10 +1,13 @@
 // Canonical facts for the Design Intelligence skill pack, verified against the
 // real repo (github.com/Verifux/Design-Intelligence-Skill) and its Agensi
-// listing (agensi.io/skills/design-intelligence) on 2026-12-01. No usage,
-// star, or download count is stated anywhere on this page: both are real but
-// too small to cite honestly (1 GitHub star, 1 recorded use on Agensi at time
-// of writing), and a brittle small number would undercut the pitch rather
-// than support it. Re-verify before ever adding one.
+// listing (agensi.io/skills/design-intelligence) on 2026-12-01, re-verified
+// 2026-12-03 after the repo shipped v1.7.0 (audit-snapshot + jury) the day
+// after this page first went live. No usage, star, or download count is
+// stated anywhere on this page: both are real but too small to cite honestly
+// (1 GitHub star, 1 recorded use on Agensi at time of writing), and a brittle
+// small number would undercut the pitch rather than support it. Re-verify
+// before ever adding one, and re-check the skill roster periodically, the
+// repo moves faster than this page did once already.
 export const meta = {
   title: "Design Intelligence, the open-source system behind this site.",
   description:
@@ -13,7 +16,7 @@ export const meta = {
 
 export const hero = {
   eyebrow: "Design Intelligence · Open source, MIT",
-  headline: "Six stages, four skills, no vendored code.",
+  headline: "Six stages, five skills and an orchestrator, no vendored code.",
   lede: "This is the actual sequence Designerama runs on every engagement, not a teaching example. Free, MIT licensed, and already passed Agensi's independent security scan. Clone the repo or drop in one file.",
   actions: [
     { label: "Install it free", href: "https://github.com/Verifux/Design-Intelligence-Skill", variant: "solid" as const },
@@ -38,7 +41,7 @@ export const sections = [
       { id: "s1", label: "S1", name: "Reference", job: "Extract real type, palette and layout signals before building" },
       { id: "s2", label: "S2", name: "Generate", job: "Build with the constraints already in hand" },
       { id: "s2m", label: "S2M", name: "Generate · Motion", job: "When the deliverable moves, name the job of each motion first" },
-      { id: "s3", label: "S3", name: "Audit", job: "Diagnose an existing build before touching it" },
+      { id: "s3", label: "S3", name: "Audit", job: "Diagnose an existing build with real checks, placeholder copy, missing SEO metadata, measured performance, not just a read" },
       { id: "s4", label: "S4", name: "Verify", job: "A build isn't done because it renders. Gates, renders, and jury score must all pass." },
     ],
   },
