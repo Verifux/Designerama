@@ -69,7 +69,7 @@ export const sections = [
     id: "method",
     eyebrow: "04 / The method",
     heading: "Graded against evidence, not a guess.",
-    body: "Every checkpoint is scored against something checkable: rendered pages, real accessibility trees, structured data, usage patterns where available, not a screenshot someone eyeballed. AI-assisted evaluation is what makes a full pass take minutes instead of the week a manual heuristics review would need. The audit is thorough because it's fast, not despite it. Part of the engine ships as open tooling too: a free MCP server listed on the official MCP registry, and a CI gate that fails a build the moment an AI agent can no longer finish checkout. The code is there to read, not just the score to trust.",
+    body: "Every checkpoint is scored against something checkable: rendered pages, real accessibility trees, structured data, usage patterns where available, not a screenshot someone eyeballed. AI-assisted evaluation is what makes a full pass take minutes instead of the week a manual heuristics review would need. The audit is thorough because it's fast, not despite it. Part of the engine ships as open tooling too: a free MCP server, open source, listed on the official MCP registry, so you can read the code behind the score instead of taking it on faith. A separate, paid CI gate goes deeper, failing a build the moment an AI agent can no longer finish checkout, that one is proprietary, not open source, but it's real and it works.",
     defaultOpen: false,
   },
   {

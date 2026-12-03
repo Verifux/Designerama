@@ -29,7 +29,7 @@ const faqLd = {
       name: "What is Design Intelligence?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Design Intelligence is the six-stage system Designerama runs on every engagement: Strategy, Reference, Generate, Generate (Motion), Audit and Verify. It is free, MIT licensed, and contains four original skills plus an orchestrator, with no vendored third-party code.",
+        text: "Design Intelligence is the six-stage system Designerama runs on every engagement: Strategy, Reference, Generate, Generate (Motion), Audit and Verify. It is free, MIT licensed, and contains five original skills plus an orchestrator, with no vendored third-party code.",
       },
     },
     {
