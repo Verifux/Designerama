@@ -7,7 +7,7 @@ function SectionHeader({ eyebrow, heading, body, padRight }: { eyebrow: string; 
   return (
     <RevealOnScroll y={16} duration={0.6} className={`max-w-2xl ${padRight ? "pr-16 sm:pr-20" : ""}`}>
       <p className="eyebrow mb-4">{eyebrow}</p>
-      <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.04] tracking-[-0.01em]">{heading}</h2>
+      <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.16] tracking-[-0.005em]">{heading}</h2>
       <p className="mt-4 text-[17px] leading-[1.8] tracking-[0.01em] text-ink-dim">{body}</p>
     </RevealOnScroll>
   );
@@ -37,7 +37,7 @@ export function VerifuxSections() {
                         <div className="font-display text-[clamp(32px,4.2vw,44px)] font-black leading-none tracking-[-0.01em] text-accent">
                           {p.num}
                         </div>
-                        <h3 className="text-[clamp(24px,3.2vw,36px)] font-bold uppercase leading-[1.1] tracking-[0.02em]">
+                        <h3 className="text-[clamp(24px,3.2vw,36px)] font-bold leading-[1.22] tracking-[-0.005em]">
                           {p.title}
                         </h3>
                         <p className="col-start-2 mt-3 max-w-[56ch] text-[16.5px] leading-[1.8] tracking-[0.01em] text-ink-dim sm:col-start-2">

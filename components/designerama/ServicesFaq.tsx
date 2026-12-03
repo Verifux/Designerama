@@ -9,7 +9,7 @@ export function ServicesFaq() {
           <p className="eyebrow mb-5">{faq.eyebrow}</p>
           <h2
             id="services-faq-heading"
-            className="max-w-3xl text-[clamp(26px,3.6vw,40px)] leading-[1.1] tracking-[-0.01em]"
+            className="max-w-3xl text-[clamp(26px,3.6vw,40px)] leading-[1.22] tracking-[-0.005em]"
           >
             {faq.heading}
           </h2>

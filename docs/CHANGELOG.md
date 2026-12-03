@@ -4,6 +4,32 @@ Dated log of substantive changes. For the *why* behind non-obvious calls, see
 [DECISIONS.md](./DECISIONS.md). For current state, see
 [PROJECT-STATUS.md](./PROJECT-STATUS.md).
 
+## 2026-12-03 (Phase 7: font system unified, typography retuned)
+
+- **Designerama no longer loads Big Shoulders Display or Hanken Grotesk.**
+  `app/layout.tsx` drops both `next/font` calls entirely; `app/globals.css`
+  drops the two-line `[data-brand="designerama"]` override that pointed at
+  them. Designerama now inherits the same root `--font-display`/`--font-body`
+  tokens Portfolio already used (Plus Jakarta Sans, IBM Plex Sans), confirmed
+  by computed style, not just by reading the CSS.
+- **Heading leading and tracking retuned sitewide.** Every heading across
+  both brands was running leading between 0.98 and 1.14 and tracking as
+  tight as -0.02em, values tuned for the condensed display font that's now
+  gone. Brought up to roughly 1.15-1.25 leading and -0.005em tracking so
+  lines have real air between them on the new, more open typeface.
+- **Homepage hero heading shrunk.** `clamp(38px,6vw,84px)` to
+  `clamp(32px,5vw,68px)`.
+- **Forced uppercase removed from six real content headings**: the three
+  service tier titles, the three Verifux pillar names, the three process
+  step titles, the six Design Intelligence stage names, and the work-grid
+  case study titles. All were already proper-cased in their source content
+  files; the caps were a CSS `text-transform` being applied on top. Left
+  uppercase on actual UI labels (nav, eyebrows, footer, ticker tags), which
+  is a different kind of element and was never in question.
+- **Reverses a documented 19 Nov decision**, on Kish's explicit instruction,
+  not a bug fix. Full account of the back-and-forth and how the historical
+  record settled it is in `docs/DECISIONS.md`.
+
 ## 2026-12-01 (Phase 6 of strategic repositioning: Design Intelligence given a real page)
 
 - **New `/design-intelligence` page.** Content in `lib/content/design-intelligence.ts`,

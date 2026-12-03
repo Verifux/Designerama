@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Big_Shoulders_Display, Hanken_Grotesk, IBM_Plex_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, IBM_Plex_Sans } from "next/font/google";
 import { CursorProvider } from "@/components/shared/CursorProvider";
 import { CustomCursor } from "@/components/shared/CustomCursor";
 import { GoogleAnalytics } from "@/components/shared/GoogleAnalytics";
@@ -11,20 +11,6 @@ const displayFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-display",
-  display: "swap",
-});
-
-const bigShoulders = Big_Shoulders_Display({
-  subsets: ["latin"],
-  weight: ["600", "700", "900"],
-  variable: "--font-display-alt",
-  display: "swap",
-});
-
-const bodySans = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-hanken",
   display: "swap",
 });
 
@@ -49,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${displayFont.variable} ${bigShoulders.variable} ${bodySans.variable} ${plexSans.variable}`}
+      className={`${displayFont.variable} ${plexSans.variable}`}
     >
       <body>
         {/* No-JS safety net: if the cursor provider never hydrates, force the

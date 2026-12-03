@@ -8,7 +8,7 @@ export function CheckpointStrip() {
       <div className="relative mx-auto max-w-container px-6 py-16 sm:px-8 sm:py-24">
         <RevealOnScroll y={16} duration={0.6} className="max-w-2xl">
           <p className="eyebrow mb-4">{diagnose.eyebrow}</p>
-          <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.04] tracking-[-0.01em]">{diagnose.heading}</h2>
+          <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.16] tracking-[-0.005em]">{diagnose.heading}</h2>
           <p className="mt-4 text-[17px] leading-[1.8] tracking-[0.01em] text-ink-dim">{diagnose.body}</p>
           <Link
             href={diagnose.link.href}

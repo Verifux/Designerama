@@ -5,7 +5,7 @@ function SectionHeader({ eyebrow, heading, body }: { eyebrow: string; heading: s
   return (
     <RevealOnScroll y={16} duration={0.6} className="max-w-2xl">
       <p className="eyebrow mb-4">{eyebrow}</p>
-      <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.04] tracking-[-0.01em]">{heading}</h2>
+      <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.16] tracking-[-0.005em]">{heading}</h2>
       <p className="mt-4 text-[17px] leading-[1.8] tracking-[0.01em] text-ink-dim">{body}</p>
     </RevealOnScroll>
   );
@@ -30,7 +30,7 @@ export function DesignIntelligenceSections() {
                       <div className="font-display text-[clamp(20px,2.4vw,26px)] font-black leading-none tracking-[-0.01em] text-accent">
                         {s.label}
                       </div>
-                      <h3 className="text-[15px] font-bold uppercase leading-[1.2] tracking-[0.02em]">{s.name}</h3>
+                      <h3 className="text-[16px] font-bold leading-[1.3] tracking-[-0.005em]">{s.name}</h3>
                       <p className="col-span-2 mt-2 max-w-[56ch] text-[15.5px] leading-[1.7] tracking-[0.01em] text-ink-dim sm:col-span-1 sm:mt-0">
                         {s.job}
                       </p>

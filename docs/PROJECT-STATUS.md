@@ -1,14 +1,17 @@
 # Project status
 
-_Last updated: 2026-12-01, Phase 6 of the strategic repositioning: Design Intelligence given a real page_
+_Last updated: 2026-12-03, Phase 7: reversed the 19 Nov font decision, both brands now share one type system_
 
-## Current state (2026-12-01)
+## Current state (2026-12-03)
 
 - **Live at designerama.co.za on xneelo.** Deploy with `./scripts/deploy.sh --go`
   (dry run without `--go`); git push alone does not publish. Last deploy
-  followed commit `a48f151`.
-- **Fonts:** Designerama brand uses Hanken Grotesk; Portfolio keeps IBM Plex
-  Sans; no mono face anywhere.
+  followed commit `0a0d7ba`.
+- **Fonts:** Designerama and Portfolio now share one type system, Plus Jakarta
+  Sans (display) and IBM Plex Sans (body). Big Shoulders Display and Hanken
+  Grotesk are fully removed, not just unused, the `next/font` loads and the
+  CSS overrides that referenced them are gone. No mono face anywhere. See
+  Phase 7 below and `docs/DECISIONS.md` for why this reverses the 19 Nov call.
 - **Agent-readiness:** `llms.txt`, `llms-full.txt`, `agents.md`, `robots.txt`,
   `/privacy`, Service, FAQPage and HowTo JSON-LD on `/services`.
 - **Open items:** xneelo returns 429 to AI crawlers (host ticket needed);
@@ -94,6 +97,25 @@ strategy, and a phased roadmap) lives at
   see DECISIONS.md), and added to `sitemap.ts`, `llms.txt`, `llms-full.txt`
   and `agents.md`, the last two explicitly instructing an AI agent never to
   quote a star or usage count for it.
+- **Phase 7 (reverse the 19 Nov font decision, retune typography): done**,
+  2026-12-03. Kish reported the font had "reverted," disputed it strongly
+  after the live site was verified correct (Puppeteer computed-style checks,
+  independently re-verified by Mark); the real answer turned out to be in
+  the historical record itself, not a bug: a 19 Nov decision log entry
+  (Designerama HQ in Notion) showed a Plus Jakarta Sans + IBM Plex Sans
+  variant had been built, compared side by side, and rejected at the time
+  in favour of Big Shoulders Display + Hanken Grotesk. Kish chose to reverse
+  that call now. `app/layout.tsx` no longer loads Big Shoulders Display or
+  Hanken Grotesk at all; the `[data-brand="designerama"]` override in
+  `app/globals.css` that pointed at them is removed, so Designerama now
+  inherits the exact same font tokens Portfolio already used. Also retuned
+  heading leading and tracking sitewide (the old values were tuned for the
+  condensed Big Shoulders metrics and read as squashed on Plus Jakarta Sans),
+  shrank the homepage hero heading, and removed a forced-uppercase transform
+  from six real content headings (service tier titles, Verifux pillar names,
+  process step titles, Design Intelligence stage names, work-grid titles)
+  that were already proper-cased in their source content. Full reasoning,
+  including the investigation timeline, in `docs/DECISIONS.md`.
 
 ## What this is
 

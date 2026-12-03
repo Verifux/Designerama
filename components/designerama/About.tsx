@@ -17,7 +17,7 @@ export function About() {
       <div className="mx-auto max-w-container px-6 py-16 sm:px-8 sm:py-24">
         <RevealOnScroll y={16} duration={0.6} className="mb-8 max-w-2xl">
           <p className="eyebrow mb-4">{about.eyebrow}</p>
-          <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.04] tracking-[-0.01em]">{about.heading}</h2>
+          <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.16] tracking-[-0.005em]">{about.heading}</h2>
         </RevealOnScroll>
 
         <div className="grid grid-cols-1 gap-8 sm:gap-14 lg:grid-cols-[220px_1fr]">

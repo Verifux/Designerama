@@ -4,6 +4,75 @@ Chronological, most recent first. Each entry explains *why*, not just *what*
 — the code diff shows what changed; this shows the reasoning so a future
 session doesn't re-litigate settled calls.
 
+## Phase 7: font system unified, reversing the 19 Nov decision (2026-12-03)
+
+Kish reported the site's font had "reverted" to something other than what was chosen. This was
+investigated hard before anything was changed, because the live evidence at the time said the
+opposite of the report: five independent checks (git diff of every commit since the last session,
+HTTP response headers, a headless DOM dump post-hydration, a Puppeteer computed-style check against
+the real rendered fonts, and a fresh cache-disabled screenshot) all agreed the site was rendering
+exactly what the 19 Nov decision log said to keep, Big Shoulders Display and Hanken Grotesk. Kish
+checked on phone, incognito, and a different browser and still saw the same thing, which ruled out
+a client-side cache as the explanation.
+
+**Mark was brought in to independently verify, per Kish's explicit instruction**, and corroborated
+the live-site finding, going further than the original check (confirmed via `document.fonts` status
+`"loaded"`, not just computed style) and caught a real gap in the account given to him: only two
+font-related commits had been named when the repo's actual history has four, the other two (the
+very first commit of this Next.js rebuild, and a same-day fix that *restored* Portfolio's font
+after an accidental drop) make the case for "the split was intentional and defended" stronger, not
+weaker, so the gap didn't change the conclusion, but it was a real miss worth naming rather than
+glossing over.
+
+**The actual answer was in the historical record, once the right record was checked.** Designerama
+HQ in Notion, Decisions table, dated 19 Nov, the same day it happened: "Keep the live font system
+(Big Shoulders display + Hanken Grotesk body). A Plus Jakarta Sans + IBM Plex experiment was built
+and rejected," reason given at the time as "Kish compared local vs. live screenshots and preferred
+the live look, specifically the larger heading." A separate, standalone, non-git-tracked reference
+file (`~/Documents/Designerama/Design-system/designerama-design-system.html`, last modified the same
+day) independently confirmed the same split. So nothing had reverted. A real comparison had
+happened, a real choice was recorded at the time, and the site was correctly showing the kept
+option. What had drifted was which side of that choice got remembered two weeks later, not the
+code.
+
+**Kish chose to reverse that 19 Nov call, on the record now rather than by memory.** Once the actual
+decision point was in front of him, he asked to revisit it rather than relitigate whether it had
+happened. That's a legitimate, ordinary design decision to make twice; it does not make the original
+investigation wrong, and it does not make the 19 Nov choice wrong at the time it was made.
+
+**What shipped:** `app/layout.tsx` no longer imports or loads `Big_Shoulders_Display` or
+`Hanken_Grotesk` from `next/font/google`, full removal, not a CSS override on top of a dead import,
+since nothing else in the codebase referenced either variable (checked with a full-repo grep before
+removing). `app/globals.css`'s `[data-brand="designerama"]` block no longer sets `--font-display` or
+`--font-body`, so it inherits the same root tokens Portfolio already used, Plus Jakarta Sans and IBM
+Plex Sans, confirmed identical by computed style on both brands, not merely similar.
+
+**Typography was retuned, not just the font swapped.** A straight font substitution with the old
+leading/tracking values looked "squashed," correctly flagged by Kish, because every heading's
+leading (0.98 to 1.14) and tracking (down to -0.02em sitewide) had been tuned for Big Shoulders
+Display's condensed, narrow proportions. Plus Jakarta Sans is a more open humanist face and needs
+real air between lines at the same ratios to avoid feeling cramped. Every heading across both the
+homepage, services, why-verifux, and design-intelligence pages was brought up to roughly 1.15-1.25
+leading and -0.005em tracking, the sitewide base `h1,h2,h3` rule included. The homepage hero heading
+was also sized down, `clamp(38px,6vw,84px)` to `clamp(32px,5vw,68px)`, per Kish's explicit ask.
+
+**Forced uppercase removed from six real content headings**, the three service tier titles, the
+three Verifux pillar names, the three process step titles, the Design Intelligence stage names, and
+the work-grid case study titles, each checked against its own source content file first to confirm
+it was already proper-cased there (none needed a content change, only the CSS `text-transform`
+removed). Left uppercase in place on genuine UI labels, nav links, eyebrow labels, footer links,
+ticker tags, credential labels, all under 12px and functioning as wayfinding chrome rather than
+reading content, matching the line Portfolio itself already draws between the two.
+
+**The standalone design system reference** (`Design-system/designerama-design-system.html`, not
+git-tracked) is updated to state the current, single shared type pairing rather than the now-false
+"the two don't match" framing, so the next person who checks it gets the right answer without
+needing to re-run this whole investigation.
+
+Verified with `npx tsc --noEmit` (clean) and `npm run design:check` (2 anti-patterns found, both
+pre-existing known false positives already documented in this repo's `CLAUDE.md`, nothing new from
+this change).
+
 ## Phase 6 of the strategic repositioning: Design Intelligence given a real page (2026-12-01)
 
 Kish asked to push the public `Verifux/Design-Intelligence-Skill` GitHub repo as an offering,

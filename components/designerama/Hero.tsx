@@ -26,7 +26,7 @@ export function Hero() {
         <div className="relative z-[1]">
         <p className="eyebrow mb-6">{hero.eyebrow}</p>
 
-        <h1 className="max-w-3xl text-[clamp(38px,6vw,84px)] font-bold leading-[0.98] tracking-[-0.01em]">
+        <h1 className="max-w-3xl text-[clamp(32px,5vw,68px)] font-bold leading-[1.15] tracking-[-0.005em]">
           {lines.map((line, i) => {
             const delay = BASE_DELAY + i * STAGGER;
             return (

@@ -16,7 +16,7 @@ export function WhyItMatters() {
           header={
             <RevealOnScroll y={16} duration={0.6} className="max-w-2xl pr-16 sm:pr-20">
               <p className="eyebrow mb-4 !text-accent">{whyItMatters.eyebrow}</p>
-              <h2 className="text-[clamp(28px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.01em]">
+              <h2 className="text-[clamp(28px,4vw,48px)] font-bold leading-[1.2] tracking-[-0.005em]">
                 {whyItMatters.heading}{" "}
                 <span className="text-accent">{whyItMatters.headingAccent}</span>
               </h2>

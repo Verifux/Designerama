@@ -62,8 +62,6 @@
   --radius-lg: 24px;
   --radius-pill: 100px;
   --dots-opacity: 0.55;
-  --font-display: var(--font-display-alt), sans-serif;
-  --font-body: var(--font-hanken), sans-serif;
 }
 
 /* ==========================================================================
@@ -90,7 +88,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
 }
 
 @media (prefers-reduced-motion: reduce) {

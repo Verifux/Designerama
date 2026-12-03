@@ -22,7 +22,7 @@ export function ServicesList() {
                   <div className="mb-3 font-sans text-[12px] tracking-[0.1em] text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </div>
-                  <h2 className="text-[clamp(23px,2.6vw,31px)] font-bold uppercase leading-[1.14] tracking-[-0.005em]">
+                  <h2 className="text-[clamp(23px,2.6vw,31px)] font-bold leading-[1.22] tracking-[-0.005em]">
                     {tier.title}
                   </h2>
                   <p className="mt-4 max-w-[32ch] text-[14px] leading-[1.75] text-ink-dim">{tier.startingPoint}</p>

@@ -11,7 +11,7 @@ export function Process() {
           header={
             <RevealOnScroll y={16} duration={0.6} className="mb-8 max-w-2xl pr-16 sm:pr-20">
               <p className="eyebrow mb-4">{process.eyebrow}</p>
-              <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.04] tracking-[-0.01em]">{process.heading}</h2>
+              <h2 className="text-[clamp(26px,3.6vw,44px)] leading-[1.16] tracking-[-0.005em]">{process.heading}</h2>
             </RevealOnScroll>
           }
         >
@@ -23,7 +23,7 @@ export function Process() {
                 className={`border-line p-6 sm:p-8 ${i < process.steps.length - 1 ? "border-b sm:border-b-0 sm:border-r" : ""}`}
               >
                 <div className="font-display text-[44px] font-black text-accent">{step.num}</div>
-                <h3 className="mt-3 text-[26px] font-bold uppercase leading-[1.1] tracking-[0.015em]">{step.title}</h3>
+                <h3 className="mt-3 text-[24px] font-bold leading-[1.25] tracking-[-0.005em]">{step.title}</h3>
                 <p className="mt-3 max-w-[280px] text-[16.5px] leading-[1.8] tracking-[0.01em] text-ink-dim">{step.body}</p>
               </RevealItem>
             ))}
