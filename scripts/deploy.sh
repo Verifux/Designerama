@@ -44,5 +44,7 @@ echo "==> Verifying live site"
 sleep 3
 HTML=$(curl -s "https://designerama.co.za/?v=$(date +%s)")
 CSS=$(echo "$HTML" | grep -o '/_next/static/css/[^"]*\.css' | sort -u | while read -r f; do curl -s "https://designerama.co.za$f"; done)
-echo "$CSS" | grep -q "Hanken_Grotesk" && echo "Hanken Grotesk in live CSS: OK" || echo "Hanken Grotesk NOT found in live CSS"
+echo "$CSS" | grep -q "Plus_Jakarta_Sans" && echo "Plus Jakarta Sans in live CSS: OK" || echo "WARNING: Plus Jakarta Sans NOT found in live CSS"
+echo "$CSS" | grep -q "IBM_Plex_Sans" && echo "IBM Plex Sans in live CSS: OK" || echo "WARNING: IBM Plex Sans NOT found in live CSS"
+echo "$CSS" | grep -qE "Big_Shoulders_Display|Hanken_Grotesk" && echo "WARNING: a retired font (Big Shoulders Display / Hanken Grotesk) is back in live CSS" || echo "No retired fonts live: OK"
 echo "$CSS" | grep -qE "IBM_Plex_Mono|Plex Mono" && echo "WARNING: IBM Plex Mono still live" || echo "No IBM Plex Mono: OK"
