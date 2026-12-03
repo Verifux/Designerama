@@ -35,6 +35,13 @@ Dated log of substantive changes. For the *why* behind non-obvious calls, see
 - **Not touched**: the other ~30 non-AIX findings from this audit run, given the demonstrated
   false-positive rate; DR-13 (whether to expose an agent-callable contact tool, a product decision)
   stays open, not implemented.
+- Committed (`6cf0bde`), pushed, deployed (`./scripts/deploy.sh --go`). Mark independently
+  re-verified the live, shipped state afterward (not just the pre-ship state): FAQPage/Service
+  JSON-LD and the real R40,000 price confirmed live, the hamburger's `focus-visible` classes
+  confirmed in both source and the deployed CSS bundle, `--accent-text: #d94558` confirmed scoped
+  correctly (designerama brand only, small text only, large headline text left on plain `--accent`,
+  confirmed via `Hero.tsx`), and present in the live CSS bundle. DR-14 (the two engine bugs) handed
+  to Veo to independently verify against the real engine source and log in his own docs.
 - See `docs/BOARD.md` DR-12/13/14/15 and `docs/DECISIONS.md` for full reasoning.
 
 ## 2026-12-03, later again (Mark's first standing-rule sweep, two overclaims fixed)
