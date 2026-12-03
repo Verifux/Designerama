@@ -4,6 +4,30 @@ Chronological, most recent first. Each entry explains *why*, not just *what*
 — the code diff shows what changed; this shows the reasoning so a future
 session doesn't re-litigate settled calls.
 
+## A real ticket board, and Mark checks everything now (2026-12-03)
+
+Two standing process changes, both Kish's explicit instruction, neither tied to a single piece of
+work.
+
+**`docs/BOARD.md` exists now**, mirroring Verifux's board exactly in spirit but not in mechanism.
+Verifux's board is DB-authoritative with a live ops dashboard; Designerama has no backend at all
+(it's a static export), so there's nothing to make authoritative beyond git. This file is the
+record, edited directly, `DR-NN` tickets, same section structure Verifux uses (To do / Done /
+Dropped). Checked Verifux's own `docs/BOARD.md` before building this, specifically for why it
+doesn't live in Slack: Slack Lists and Canvases are Pro-plan features that can get locked, and even
+free-plan channel messages age out after about 90 days, so Slack is a notification mirror only,
+never the record. Applied that same lesson here rather than re-discovering it: no Slack List was
+built for Designerama, a plain channel message in #designerama mirrors the board instead.
+
+**Mark checks everything now, not only when a claim is disputed.** Asked directly whether Mark had
+checked everything from this session, the honest answer was no, only the font dispute. Kish's
+response: make it standing practice. Logged in global memory
+(`feedback_mark_checks_everything_always.md`) so it carries into every session, not just this one.
+First full sweep under the new rule covers the MCP/CLI tooling claims on `/why-verifux`, the
+Design Intelligence page's current content, the still-cited GitHub star and Agensi use counts, and
+an independent visual check of the Phase 7 typography retune, reported separately once Mark
+finishes.
+
 ## Phase 7: font system unified, reversing the 19 Nov decision (2026-12-03)
 
 Kish reported the site's font had "reverted" to something other than what was chosen. This was

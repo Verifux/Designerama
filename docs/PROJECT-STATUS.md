@@ -14,11 +14,11 @@ _Last updated: 2026-12-03, Phase 7: reversed the 19 Nov font decision, both bran
   Phase 7 below and `docs/DECISIONS.md` for why this reverses the 19 Nov call.
 - **Agent-readiness:** `llms.txt`, `llms-full.txt`, `agents.md`, `robots.txt`,
   `/privacy`, Service, FAQPage and HowTo JSON-LD on `/services`.
-- **Open items:** xneelo returns 429 to AI crawlers (host ticket needed);
-  rotate the xneelo FTP password; check the xneelo panel for security headers;
-  end-to-end test of the FormSubmit endpoint; Kishan to supply engagement
-  duration and VAT treatment for the FAQ; review `/privacy` copy; decide on a
-  GA4 consent notice. Hero overclaims were left as is on Kishan's instruction.
+- **Open items:** tracked as real tickets now, see **`docs/BOARD.md`** (DR-1
+  through DR-10), not duplicated here. Hero overclaims were left as is on
+  Kishan's instruction.
+- **Mark checks everything, always**, as of 2026-12-03, a standing
+  instruction, not only when a claim is disputed. See `feedback_mark_checks_everything_always.md`.
 
 ## Strategic repositioning (in progress)
 

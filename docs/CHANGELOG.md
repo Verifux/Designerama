@@ -4,6 +4,20 @@ Dated log of substantive changes. For the *why* behind non-obvious calls, see
 [DECISIONS.md](./DECISIONS.md). For current state, see
 [PROJECT-STATUS.md](./PROJECT-STATUS.md).
 
+## 2026-12-03, later still (board + standing Mark review)
+
+- **`docs/BOARD.md` created**, `DR-1` through `DR-10`, the real open items that had been sitting as
+  prose moved into tracked tickets. Mirrors Verifux's board structure; does not mirror its Slack
+  List, that pattern is documented in Verifux's own board as unreliable (Pro-plan lock risk, a
+  write API that rejected valid record IDs), so a plain channel message is the Slack mirror instead.
+- **Fixed two real staleness bugs caught while reviewing open items**: `/privacy`'s heading still
+  had pre-Phase-7 leading/tracking (missed because it's inline in the page file, not a shared
+  component); `/design-intelligence` still said "four skills" a day after the real repo shipped
+  v1.7.0 with two more (`audit-snapshot`, `jury`), and didn't mention `audit-snapshot` at all.
+  Commits `e275fce`, `123997c`.
+- **Mark now reviews every load-bearing claim as standard practice**, not only when disputed,
+  per Kish's explicit instruction. See `docs/DECISIONS.md`.
+
 ## 2026-12-03 (Phase 7: font system unified, typography retuned)
 
 - **Designerama no longer loads Big Shoulders Display or Hanken Grotesk.**
