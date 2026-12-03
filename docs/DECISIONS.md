@@ -4,6 +4,53 @@ Chronological, most recent first. Each entry explains *why*, not just *what*
 — the code diff shows what changed; this shows the reasoning so a future
 session doesn't re-litigate settled calls.
 
+## Correction: one of the two "engine bug" claims in the entry below was wrong (2026-12-03)
+
+Kish asked Deo to notify Veo about the two engine findings below, have Mark verify the shipped
+fixes, and run a documentation close-out pass. Veo independently verified both engine claims
+against the real `engine.js` source and live Playwright runs, rather than taking Deo's grep-based
+read on faith — exactly the discipline [[feedback_mark_checks_everything_always]] exists for, and
+it caught a real research error.
+
+**Bug 1 (JSON-LD) was real, but Deo had the wrong mechanism.** The theory that `engine.js`'s
+extraction doesn't walk `@graph` arrays is false, `collectTypes()` (`engine.js:529-557`) recurses
+into every object value including arrays, so `@graph` is handled fine. The actual bug is one step
+later, in `validateSchemaDepth()` (`engine.js:579`): it dedupes per `@type` across the page, but
+only marks a type "seen" once an *issue* is found on it, so a fully complete node of a given type
+never blocks a later, incomplete node of the same type from still being checked. Designerama's
+`Person.alumniOf` array has four minimal `{"@type":"Organization","name":"..."}` stubs for past
+employers (SuperSport, DStv, FNB, bidorbuy), which correctly omit `url`, that's normal for an
+alumni reference, not a defect. Because those get reached after the real Organization entity in
+traversal order, the validator flags the stub's missing `url` as if it belonged to the real one.
+Veo proved this by running the actual extraction and validation functions, copied verbatim from
+the engine, against the live page: `validateSchemaDepth()` returned exactly the false-positive
+`missingProperties: ["url"]` finding. Still a real, generally applicable engine bug, not
+Designerama-specific, it fires on any page with multiple same-`@type` JSON-LD nodes where one is a
+legitimate minor stub (`alumniOf`, `worksFor`, nested `publisher`/`author` references are all
+common). No Designerama-side fix planned, inventing a `url` field on a past employer reference
+just to dodge a scoring bug isn't a real improvement to real data.
+
+**Bug 2 (focus indicator) was flatly wrong, and that was Deo's own error, not a disputed judgment
+call.** The original claim: `engine.js:2579`'s `hasOutline` check only looks at CSS `outline`, not
+`box-shadow`, so it would falsely flag Designerama's `.cf-input:focus-visible` (which deliberately
+uses `box-shadow` instead of `outline`). Veo read the actual next line, `engine.js:2580`, which
+already checks `hasBoxShadow`, and the condition at line 2581 only flags an element when *both* are
+absent. `git blame` shows this logic unchanged since 2026-07-08, five months before Deo reported it
+as a new finding. Veo re-ran the real engine code live against `designerama.co.za` and confirmed all
+four `.cf-input` fields correctly report `hasBoxShadow: true`. The root cause of this error: Deo's
+original grep for the focus-check logic only looked at one matched line and didn't read the line
+immediately after it, which already handled the exact case being flagged as missing. Worth naming
+plainly rather than glossing over, per the standing instruction to admit mistakes rather than
+re-explain confidently after a miss: this was an avoidable research gap, not a reasonable
+disagreement.
+
+**What this changes**: `docs/BOARD.md` DR-14 rewritten to match the corrected facts. Nothing on the
+live Designerama site needed a fix either way, both bugs (the real one and the refuted one) only
+concerned the Verifux engine's own measurement, not Designerama's actual content or markup. Veo
+logged the confirmed bug in `VerifuxApp/docs/LESSONS-LEARNED.md` and attempted to open a real
+backlog ticket via the production admin API, which the permission classifier blocked as an outward
+write, that's Kish's call to approve, not something to route around.
+
 ## Real Verifux audit run against the live site, AIX fixes, false-positive pattern found (2026-12-03)
 
 Kish asked whether the Designerama site would pass a full Verifux audit, especially the AIX
